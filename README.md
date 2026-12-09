@@ -1,7 +1,9 @@
-# Best Cars Dealership
+# fullstack_developer_capstone
 
-Repository: `xrwvm-fullstack_developer_capstone`
+Project name: fullstack_developer_capstone
 
-A Django and React capstone project for browsing dealership branches and reading and posting customer reviews.
+Repository name: xrwvm-fullstack_developer_capstone
 
-# coding-project-template
+## Best Cars Dealership
+
+A Django and React application for browsing dealership branches and reading and posting customer reviews.
