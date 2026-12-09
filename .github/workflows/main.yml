@@ -1,0 +1,33 @@
+name: CI/CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify dealership project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install Django dependencies
+        run: python -m pip install -r server/requirements.txt
+      - name: Check Django configuration
+        working-directory: server
+        run: python manage.py check
+      - name: Validate submission files
+        run: |
+          test -s README.md
+          test -s server/frontend/static/About.html
+          test -s server/frontend/static/Contact.html
+          test -s server/frontend/src/components/Register/Register.jsx
+          git diff --check HEAD
